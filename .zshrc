@@ -77,7 +77,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git z dotnet zsh-syntax-highlighting)
+plugins=(git z dotnet zsh-autosuggestions fast-syntax-highlighting sudo dirhistory)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -114,3 +114,28 @@ alias ls="eza --icons --long"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init zsh)"
+
+# opencode
+export PATH=/home/osempu/.opencode/bin:$PATH
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+export NVM_DIR="$HOME/.nvm"
+# Lazy-load nvm on first use, but put the newest installed Node on PATH right away
+# so node/npm still work in fresh shells.
+if [[ -d "$NVM_DIR/versions/node" ]]; then
+  _nvm_bin=("$NVM_DIR"/versions/node/*/bin(NOn[1]))
+  [[ -d "${_nvm_bin[1]}" ]] && path=("${_nvm_bin[1]}" $path)
+  unset _nvm_bin
+fi
+nvm() {
+  unset -f nvm
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+  nvm "$@"
+}
