@@ -81,6 +81,11 @@ plugins=(git z dotnet zsh-autosuggestions fast-syntax-highlighting sudo dirhisto
 
 source $ZSH/oh-my-zsh.sh
 
+# Hide the real server hostname from prompts and window/tab titles.
+HOST=osempulab
+ZSH_THEME_TERM_TITLE_IDLE='%n@osempulab:%~'
+ZSH_THEME_TERM_TAB_TITLE_IDLE='%n@osempulab'
+
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"

@@ -31,14 +31,15 @@
 
   # The list of segments shown on the left. Fill it with the most important segments.
   typeset -g POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(
-    # =========================[ Line #1 ]=========================
-    os_icon                 # os identifier
-    context                 # current user
-    dir                     # current directory
-    vcs                     # git status
-    # =========================[ Line #2 ]=========================
-    newline                 # \n
-    prompt_char             # prompt symbol
+    # ===== Starship-style layout (Catppuccin Mocha) =====
+    os_icon                 # 󰕈  OS icon (red)
+    context                 # osempu@osempulab (mauve block, separate segment)
+    dir                     # ~/path (peach)
+    vcs                     #  branch + status (yellow)
+    repo_stack              # detected language (framework) (green)
+    anaconda                # conda env (sapphire)
+    newline
+    prompt_char             # 🚀 / 💥
   )
 
   # The list of segments shown on the right. Fill it with less important segments.
@@ -46,77 +47,8 @@
   # automatically hidden when the input line reaches it. Right prompt above the
   # last prompt line gets hidden if it would overlap with left prompt.
   typeset -g POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(
-    # =========================[ Line #1 ]=========================
-    status                  # exit code of the last command
-    command_execution_time  # duration of the last command
-    background_jobs         # presence of background jobs
-    direnv                  # direnv status (https://direnv.net/)
-    asdf                    # asdf version manager (https://github.com/asdf-vm/asdf)
-    virtualenv              # python virtual environment (https://docs.python.org/3/library/venv.html)
-    anaconda                # conda environment (https://conda.io/)
-    pyenv                   # python environment (https://github.com/pyenv/pyenv)
-    goenv                   # go environment (https://github.com/syndbg/goenv)
-    nodenv                  # node.js version from nodenv (https://github.com/nodenv/nodenv)
-    nvm                     # node.js version from nvm (https://github.com/nvm-sh/nvm)
-    nodeenv                 # node.js environment (https://github.com/ekalinin/nodeenv)
-    # node_version          # node.js version
-    # go_version            # go version (https://golang.org)
-    # rust_version          # rustc version (https://www.rust-lang.org)
-    dotnet_version          # .NET version (https://dotnet.microsoft.com)
-    # php_version           # php version (https://www.php.net/)
-    # laravel_version       # laravel php framework version (https://laravel.com/)
-    # java_version          # java version (https://www.java.com/)
-    # package               # name@version from package.json (https://docs.npmjs.com/files/package.json)
-    rbenv                   # ruby version from rbenv (https://github.com/rbenv/rbenv)
-    rvm                     # ruby version from rvm (https://rvm.io)
-    fvm                     # flutter version management (https://github.com/leoafarias/fvm)
-    luaenv                  # lua version from luaenv (https://github.com/cehoffman/luaenv)
-    jenv                    # java version from jenv (https://github.com/jenv/jenv)
-    plenv                   # perl version from plenv (https://github.com/tokuhirom/plenv)
-    perlbrew                # perl version from perlbrew (https://github.com/gugod/App-perlbrew)
-    phpenv                  # php version from phpenv (https://github.com/phpenv/phpenv)
-    scalaenv                # scala version from scalaenv (https://github.com/scalaenv/scalaenv)
-    haskell_stack           # haskell version from stack (https://haskellstack.org/)
-    kubecontext             # current kubernetes context (https://kubernetes.io/)
-    terraform               # terraform workspace (https://www.terraform.io)
-    # terraform_version     # terraform version (https://www.terraform.io)
-    aws                     # aws profile (https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html)
-    aws_eb_env              # aws elastic beanstalk environment (https://aws.amazon.com/elasticbeanstalk/)
-    azure                   # azure account name (https://docs.microsoft.com/en-us/cli/azure)
-    gcloud                  # google cloud cli account and project (https://cloud.google.com/)
-    google_app_cred         # google application credentials (https://cloud.google.com/docs/authentication/production)
-    toolbox                 # toolbox name (https://github.com/containers/toolbox)
-    # context               # user@hostname (moved to left prompt)
-    nordvpn                 # nordvpn connection status, linux only (https://nordvpn.com/)
-    ranger                  # ranger shell (https://github.com/ranger/ranger)
-    yazi                    # yazi shell (https://github.com/sxyazi/yazi)
-    nnn                     # nnn shell (https://github.com/jarun/nnn)
-    lf                      # lf shell (https://github.com/gokcehan/lf)
-    xplr                    # xplr shell (https://github.com/sayanarijit/xplr)
-    vim_shell               # vim shell indicator (:sh)
-    midnight_commander      # midnight commander shell (https://midnight-commander.org/)
-    nix_shell               # nix shell (https://nixos.org/nixos/nix-pills/developing-with-nix-shell.html)
-    chezmoi_shell           # chezmoi shell (https://www.chezmoi.io/)
-    # vi_mode               # vi mode (you don't need this if you've enabled prompt_char)
-    # vpn_ip                # virtual private network indicator
-    # load                  # CPU load
-    disk_usage            # disk usage
-    # ram                   # free RAM
-    # swap                  # used swap
-    todo                    # todo items (https://github.com/todotxt/todo.txt-cli)
-    timewarrior             # timewarrior tracking status (https://timewarrior.net/)
-    taskwarrior             # taskwarrior task count (https://taskwarrior.org/)
-    per_directory_history   # Oh My Zsh per-directory-history local/global indicator
-    # cpu_arch              # CPU architecture
-    time                    # current time
-    # =========================[ Line #2 ]=========================
-    newline
-    # ip                    # ip address and bandwidth usage for a specified network interface
-    # public_ip             # public IP address
-    # proxy                 # system-wide http/https/ftp proxy
-    # battery               # internal battery
-    # wifi                  # wifi speed
-    # example               # example user-defined segment (see prompt_example function below)
+    time                    #  HH:MM (lavender, right prompt)
+    command_execution_time_joined  # in Xs (lavender, joined to time)
   )
 
   # Defines character set used by powerlevel10k. It's best to let `p10k configure` set it for you.
@@ -169,13 +101,13 @@
   fi
 
   # Separator between same-color segments on the left.
-  typeset -g POWERLEVEL9K_LEFT_SUBSEGMENT_SEPARATOR='\uE0B5'
+  typeset -g POWERLEVEL9K_LEFT_SUBSEGMENT_SEPARATOR=''
   # Separator between same-color segments on the right.
-  typeset -g POWERLEVEL9K_RIGHT_SUBSEGMENT_SEPARATOR='\uE0B7'
-  # Separator between different-color segments on the left.
-  typeset -g POWERLEVEL9K_LEFT_SEGMENT_SEPARATOR='\uE0B4'
-  # Separator between different-color segments on the right.
-  typeset -g POWERLEVEL9K_RIGHT_SEGMENT_SEPARATOR='\uE0B6'
+  typeset -g POWERLEVEL9K_RIGHT_SUBSEGMENT_SEPARATOR=''
+  # Separator between different-color segments on the left (straight line).
+  typeset -g POWERLEVEL9K_LEFT_SEGMENT_SEPARATOR=''
+  # Separator between different-color segments on the right (straight line).
+  typeset -g POWERLEVEL9K_RIGHT_SEGMENT_SEPARATOR=''
   # To remove a separator between two segments, add "_joined" to the second segment name.
   # For example: POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(os_icon context_joined)
 
@@ -194,8 +126,8 @@
   # OS identifier color.
   typeset -g POWERLEVEL9K_OS_ICON_FOREGROUND=232
   typeset -g POWERLEVEL9K_OS_ICON_BACKGROUND=7
-  # Custom icon.
-  # typeset -g POWERLEVEL9K_OS_ICON_CONTENT_EXPANSION='⭐'
+  # Custom icon (Starship's Ubuntu / Linux symbol).
+  typeset -g POWERLEVEL9K_OS_ICON_CONTENT_EXPANSION='󰕈'
 
   ################################[ prompt_char: prompt symbol ]################################
   # Transparent background.
@@ -229,16 +161,16 @@
   typeset -g POWERLEVEL9K_DIR_FOREGROUND=254
   # If directory is too long, shorten some of its segments to the shortest possible unique
   # prefix. The shortened directory can be tab-completed to the original.
-  typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_unique
+  typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_last
   # Replace removed segment suffixes with this symbol.
-  typeset -g POWERLEVEL9K_SHORTEN_DELIMITER=
+  typeset -g POWERLEVEL9K_SHORTEN_DELIMITER='…/'
   # Color of the shortened directory segments.
   typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND=250
   # Color of the anchor directory segments. Anchor segments are never shortened. The first
   # segment is always an anchor.
   typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND=255
   # Display anchor directory segments in bold.
-  typeset -g POWERLEVEL9K_DIR_ANCHOR_BOLD=true
+  typeset -g POWERLEVEL9K_DIR_ANCHOR_BOLD=false
   # Don't shorten directories that contain any of these files. They are anchors.
   local anchor_files=(
     .bzr
@@ -278,7 +210,7 @@
   # respectively.
   typeset -g POWERLEVEL9K_DIR_TRUNCATE_BEFORE_MARKER=false
   # Don't shorten this many last directory segments. They are anchors.
-  typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=1
+  typeset -g POWERLEVEL9K_SHORTEN_DIR_LENGTH=3
   # Shorten directory if it's longer than this even if there is space for it. The value can
   # be either absolute (e.g., '80') or a percentage of terminal width (e.g, '50%'). If empty,
   # directory will be shortened only when prompt doesn't fit or when other parameters demand it
@@ -371,7 +303,7 @@
   typeset -g POWERLEVEL9K_VCS_LOADING_BACKGROUND=8
 
   # Branch icon. Set this parameter to '\UE0A0 ' for the popular Powerline branch icon.
-  typeset -g POWERLEVEL9K_VCS_BRANCH_ICON='\uF126 '
+  typeset -g POWERLEVEL9K_VCS_BRANCH_ICON=' '
 
   # Untracked files icon. It's really a question mark, your font isn't broken.
   # Change the value of this parameter to show a different icon.
@@ -506,7 +438,7 @@
   # Custom icon.
   # typeset -g POWERLEVEL9K_VCS_VISUAL_IDENTIFIER_EXPANSION='⭐'
   # Custom prefix.
-  typeset -g POWERLEVEL9K_VCS_PREFIX='on '
+  typeset -g POWERLEVEL9K_VCS_PREFIX=''
 
   # Show status of repositories of these types. You can add svn and/or hg if you are
   # using them. If you do, your prompt may become slow even when your current directory
@@ -567,7 +499,7 @@
   # Custom icon.
   # typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_VISUAL_IDENTIFIER_EXPANSION='⭐'
   # Custom prefix.
-  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX='took '
+  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_PREFIX='in '
 
   #######################[ background_jobs: presence of background jobs ]#######################
   # Background jobs color.
@@ -984,10 +916,10 @@
   typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=254
   typeset -g POWERLEVEL9K_CONTEXT_BACKGROUND=5
 
-  # Context format: current user locally, user@host in SSH sessions.
-  typeset -g POWERLEVEL9K_CONTEXT_ROOT_TEMPLATE='%n'
-  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_TEMPLATE='%n@%m'
-  typeset -g POWERLEVEL9K_CONTEXT_TEMPLATE='%n'
+  # Context format: alias the host so the real server hostname is never shown.
+  typeset -g POWERLEVEL9K_CONTEXT_ROOT_TEMPLATE='%n@osempulab'
+  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_TEMPLATE='%n@osempulab'
+  typeset -g POWERLEVEL9K_CONTEXT_TEMPLATE='%n@osempulab'
 
   # Always show the context segment (no longer hidden locally).
   # typeset -g POWERLEVEL9K_CONTEXT_{DEFAULT,SUDO}_{CONTENT,VISUAL_IDENTIFIER}_EXPANSION=
@@ -995,7 +927,7 @@
   # Custom icon.
   # typeset -g POWERLEVEL9K_CONTEXT_VISUAL_IDENTIFIER_EXPANSION='⭐'
   # Custom prefix.
-  typeset -g POWERLEVEL9K_CONTEXT_PREFIX='🧙 '
+  typeset -g POWERLEVEL9K_CONTEXT_PREFIX=''
 
   ###[ virtualenv: python virtual environment (https://docs.python.org/3/library/venv.html) ]###
   # Python virtual environment color.
@@ -1765,7 +1697,7 @@
   # Custom icon.
   # typeset -g POWERLEVEL9K_TIME_VISUAL_IDENTIFIER_EXPANSION='⭐'
   # Custom prefix.
-  typeset -g POWERLEVEL9K_TIME_PREFIX='at '
+  typeset -g POWERLEVEL9K_TIME_PREFIX=''
 
   # Example of a user-defined prompt segment. Function prompt_example will be called on every
   # prompt if `example` prompt segment is added to POWERLEVEL9K_LEFT_PROMPT_ELEMENTS or
@@ -1801,230 +1733,386 @@
   typeset -g POWERLEVEL9K_EXAMPLE_BACKGROUND=1
   # typeset -g POWERLEVEL9K_EXAMPLE_VISUAL_IDENTIFIER_EXPANSION='⭐'
 
-  # =========================[ Tokyo Night Storm theme ]=========================
-  # Palette: bg_dark #1f2335  bg #24283b  bg_highlight #292e42  gutter #3b4261
-  #          comment #565f89  fg #c0caf5  fg_dark #a9b1d6  blue #7aa2f7
-  #          blue0 #3d59a1   cyan #7dcfff  teal #73daca  green #9ece6a
-  #          yellow #e0af68  orange #ff9e64  red #f7768e  magenta #bb9af7
-  #          purple #9d7cd8  dark5 #737aa2
+  # =========================[ Theme: Catppuccin Mocha ]=========================
+  # =====================================================================
+  #  HOW TO CHANGE THE PROMPT THEME
+  #  Edit the palette colors below, then run:   source ~/.p10k.zsh
+  #  Everything on the prompt bar reads from these variables:
+  #    red      -> OS icon block
+  #    peach    -> username@host block
+  #    yellow   -> directory block
+  #    green    -> detected language/framework block
+  #    mauve    -> git branch/status block
+  #    sapphire -> conda block
+  #    lavender -> time + command duration block
+  #    crust    -> text color used on all colored blocks
+  # =====================================================================
+  typeset -g P10K_CRUST='#11111b'
+  typeset -g P10K_RED='#f38ba8'
+  typeset -g P10K_PEACH='#fab387'
+  typeset -g P10K_YELLOW='#f9e2af'
+  typeset -g P10K_GREEN='#a6e3a1'
+  typeset -g P10K_SAPPHIRE='#74c7ec'
+  typeset -g P10K_LAVENDER='#b4befe'
+  typeset -g P10K_MAUVE='#cba6f7'
 
-  # Left prompt: dark OS chip, magenta user, deep-blue dir, accent git states.
-  typeset -g POWERLEVEL9K_OS_ICON_FOREGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_OS_ICON_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_CONTEXT_ROOT_BACKGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_BACKGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_CONTEXT_BACKGROUND='#bb9af7'
-  typeset -g POWERLEVEL9K_DIR_FOREGROUND='#c0caf5'
-  typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND='#a9b1d6'
-  typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND='#ffffff'
-  typeset -g POWERLEVEL9K_DIR_BACKGROUND='#3d59a1'
-  typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_VCS_CONFLICTED_BACKGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_VCS_LOADING_BACKGROUND='#737aa2'
-  typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND='#f7768e'
+  # Extra Catppuccin Mocha accents for optional/hidden segments.
+  typeset -g P10K_TEAL='#94e2d5'
+  typeset -g P10K_SKY='#89dceb'
+  typeset -g P10K_BLUE='#89b4fa'
+  typeset -g P10K_TEXT='#cdd6f4'
+  typeset -g P10K_SURFACE0='#313244'
+  typeset -g P10K_SURFACE1='#45475a'
+  typeset -g P10K_BASE='#1e1e2e'
 
-  # Right prompt: subtle chips with accent foregrounds.
-  typeset -g POWERLEVEL9K_TIME_FOREGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_TIME_BACKGROUND='#292e42'
-  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_STATUS_OK_FOREGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_STATUS_OK_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_STATUS_OK_PIPE_FOREGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_STATUS_OK_PIPE_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_STATUS_ERROR_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_STATUS_ERROR_BACKGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL_BACKGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_BACKGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_BACKGROUND_JOBS_FOREGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_BACKGROUND_JOBS_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_DIRENV_FOREGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_DIRENV_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_DISK_USAGE_NORMAL_FOREGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_DISK_USAGE_NORMAL_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_DISK_USAGE_WARNING_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_DISK_USAGE_WARNING_BACKGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_DISK_USAGE_CRITICAL_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_DISK_USAGE_CRITICAL_BACKGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_LOCAL_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_LOCAL_BACKGROUND='#bb9af7'
-  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_GLOBAL_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_GLOBAL_BACKGROUND='#e0af68'
+  # red block: OS icon; peach block: username@host
+  typeset -g POWERLEVEL9K_OS_ICON_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_OS_ICON_BACKGROUND="$P10K_RED"
+  typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_CONTEXT_BACKGROUND="$P10K_PEACH"
+  typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_CONTEXT_ROOT_BACKGROUND="$P10K_PEACH"
+  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_BACKGROUND="$P10K_PEACH"
 
-  # Language / environment segments.
-  typeset -g POWERLEVEL9K_ASDF_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_BACKGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_ASDF_RUBY_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_RUBY_BACKGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_ASDF_PYTHON_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_PYTHON_BACKGROUND='#73daca'
-  typeset -g POWERLEVEL9K_ASDF_GOLANG_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_GOLANG_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_ASDF_NODEJS_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_NODEJS_BACKGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_ASDF_RUST_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_RUST_BACKGROUND='#ff9e64'
-  typeset -g POWERLEVEL9K_ASDF_DOTNET_CORE_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_DOTNET_CORE_BACKGROUND='#bb9af7'
-  typeset -g POWERLEVEL9K_ASDF_FLUTTER_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_FLUTTER_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_ASDF_LUA_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_LUA_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_ASDF_JAVA_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_JAVA_BACKGROUND='#ff9e64'
-  typeset -g POWERLEVEL9K_ASDF_PERL_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_PERL_BACKGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_ASDF_ERLANG_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_ERLANG_BACKGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_ASDF_ELIXIR_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_ELIXIR_BACKGROUND='#bb9af7'
-  typeset -g POWERLEVEL9K_ASDF_POSTGRES_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_POSTGRES_BACKGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_ASDF_PHP_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_PHP_BACKGROUND='#9d7cd8'
-  typeset -g POWERLEVEL9K_ASDF_HASKELL_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_HASKELL_BACKGROUND='#9d7cd8'
-  typeset -g POWERLEVEL9K_ASDF_JULIA_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ASDF_JULIA_BACKGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_VIRTUALENV_BACKGROUND='#73daca'
-  typeset -g POWERLEVEL9K_ANACONDA_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_ANACONDA_BACKGROUND='#73daca'
-  typeset -g POWERLEVEL9K_PYENV_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_PYENV_BACKGROUND='#73daca'
-  typeset -g POWERLEVEL9K_GOENV_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_GOENV_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_NODENV_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_NODENV_BACKGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_NVM_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_NVM_BACKGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_NODEENV_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_NODEENV_BACKGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_NODE_VERSION_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_NODE_VERSION_BACKGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_GO_VERSION_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_GO_VERSION_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_RUST_VERSION_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_RUST_VERSION_BACKGROUND='#ff9e64'
-  typeset -g POWERLEVEL9K_DOTNET_VERSION_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_DOTNET_VERSION_BACKGROUND='#bb9af7'
-  typeset -g POWERLEVEL9K_PHP_VERSION_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_PHP_VERSION_BACKGROUND='#9d7cd8'
-  typeset -g POWERLEVEL9K_LARAVEL_VERSION_FOREGROUND='#ff9e64'
-  typeset -g POWERLEVEL9K_LARAVEL_VERSION_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_RBENV_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_RBENV_BACKGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_JAVA_VERSION_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_JAVA_VERSION_BACKGROUND='#ff9e64'
-  typeset -g POWERLEVEL9K_PACKAGE_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_PACKAGE_BACKGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_RVM_FOREGROUND='#c0caf5'
-  typeset -g POWERLEVEL9K_RVM_BACKGROUND='#414868'
-  typeset -g POWERLEVEL9K_FVM_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_FVM_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_LUAENV_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_LUAENV_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_JENV_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_JENV_BACKGROUND='#ff9e64'
-  typeset -g POWERLEVEL9K_PLENV_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_PLENV_BACKGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_PERLBREW_FOREGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_PERLBREW_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_PHPENV_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_PHPENV_BACKGROUND='#9d7cd8'
-  typeset -g POWERLEVEL9K_SCALAENV_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_SCALAENV_BACKGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_HASKELL_STACK_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_HASKELL_STACK_BACKGROUND='#9d7cd8'
+  # yellow block: directory
+  typeset -g POWERLEVEL9K_DIR_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_DIR_BACKGROUND="$P10K_YELLOW"
 
-  # Cloud / tool segments.
-  typeset -g POWERLEVEL9K_KUBECONTEXT_DEFAULT_FOREGROUND='#c0caf5'
-  typeset -g POWERLEVEL9K_KUBECONTEXT_DEFAULT_BACKGROUND='#3d59a1'
-  typeset -g POWERLEVEL9K_TERRAFORM_OTHER_FOREGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_TERRAFORM_OTHER_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_TERRAFORM_VERSION_FOREGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_TERRAFORM_VERSION_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_AWS_DEFAULT_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_AWS_DEFAULT_BACKGROUND='#ff9e64'
-  typeset -g POWERLEVEL9K_AWS_EB_ENV_FOREGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_AWS_EB_ENV_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_AZURE_OTHER_FOREGROUND='#c0caf5'
-  typeset -g POWERLEVEL9K_AZURE_OTHER_BACKGROUND='#3d59a1'
-  typeset -g POWERLEVEL9K_GCLOUD_FOREGROUND='#c0caf5'
-  typeset -g POWERLEVEL9K_GCLOUD_BACKGROUND='#3d59a1'
-  typeset -g POWERLEVEL9K_GOOGLE_APP_CRED_DEFAULT_FOREGROUND='#c0caf5'
-  typeset -g POWERLEVEL9K_GOOGLE_APP_CRED_DEFAULT_BACKGROUND='#3d59a1'
-  typeset -g POWERLEVEL9K_TOOLBOX_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_TOOLBOX_BACKGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_NORDVPN_FOREGROUND='#c0caf5'
-  typeset -g POWERLEVEL9K_NORDVPN_BACKGROUND='#3d59a1'
-  typeset -g POWERLEVEL9K_RANGER_FOREGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_RANGER_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_YAZI_FOREGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_YAZI_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_NNN_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_NNN_BACKGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_LF_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_LF_BACKGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_XPLR_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_XPLR_BACKGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_VIM_SHELL_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_VIM_SHELL_BACKGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_MIDNIGHT_COMMANDER_FOREGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_MIDNIGHT_COMMANDER_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_NIX_SHELL_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_NIX_SHELL_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_CHEZMOI_SHELL_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_CHEZMOI_SHELL_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_TODO_FOREGROUND='#c0caf5'
-  typeset -g POWERLEVEL9K_TODO_BACKGROUND='#414868'
-  typeset -g POWERLEVEL9K_TIMEWARRIOR_FOREGROUND='#c0caf5'
-  typeset -g POWERLEVEL9K_TIMEWARRIOR_BACKGROUND='#414868'
-  typeset -g POWERLEVEL9K_TASKWARRIOR_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_TASKWARRIOR_BACKGROUND='#7dcfff'
+  # mauve blocks: git branch + status (all states)
+  typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND="$P10K_MAUVE"
+  typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND="$P10K_MAUVE"
+  typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND="$P10K_MAUVE"
+  typeset -g POWERLEVEL9K_VCS_CONFLICTED_BACKGROUND="$P10K_MAUVE"
+  typeset -g POWERLEVEL9K_VCS_LOADING_BACKGROUND="$P10K_MAUVE"
 
-  # Optional / dormant segments.
-  typeset -g POWERLEVEL9K_VI_MODE_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_VI_MODE_NORMAL_BACKGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_VI_MODE_VISUAL_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_VI_MODE_OVERWRITE_BACKGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_VI_MODE_INSERT_FOREGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_RAM_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_RAM_BACKGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_SWAP_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_SWAP_BACKGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_LOAD_NORMAL_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_LOAD_NORMAL_BACKGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_LOAD_WARNING_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_LOAD_WARNING_BACKGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_LOAD_CRITICAL_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_LOAD_CRITICAL_BACKGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_CPU_ARCH_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_CPU_ARCH_BACKGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_PUBLIC_IP_FOREGROUND='#c0caf5'
-  typeset -g POWERLEVEL9K_PUBLIC_IP_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_VPN_IP_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_VPN_IP_BACKGROUND='#7dcfff'
-  typeset -g POWERLEVEL9K_IP_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_IP_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_PROXY_FOREGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_PROXY_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_BATTERY_LOW_FOREGROUND='#f7768e'
-  typeset -g POWERLEVEL9K_BATTERY_{CHARGING,CHARGED}_FOREGROUND='#9ece6a'
-  typeset -g POWERLEVEL9K_BATTERY_DISCONNECTED_FOREGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_BATTERY_BACKGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_WIFI_FOREGROUND='#1f2335'
-  typeset -g POWERLEVEL9K_WIFI_BACKGROUND='#7aa2f7'
-  typeset -g POWERLEVEL9K_EXAMPLE_FOREGROUND='#e0af68'
-  typeset -g POWERLEVEL9K_EXAMPLE_BACKGROUND='#1f2335'
+  # sapphire block: conda
+  typeset -g POWERLEVEL9K_ANACONDA_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_ANACONDA_BACKGROUND="$P10K_SAPPHIRE"
+
+  # lavender blocks: time + command duration
+  typeset -g POWERLEVEL9K_TIME_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_TIME_BACKGROUND="$P10K_LAVENDER"
+  typeset -g POWERLEVEL9K_TIME_VISUAL_IDENTIFIER_EXPANSION=''
+  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND="$P10K_LAVENDER"
+  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_VISUAL_IDENTIFIER_EXPANSION=''
+  typeset -g POWERLEVEL9K_VCS_VISUAL_IDENTIFIER_EXPANSION=''
+  typeset -g POWERLEVEL9K_DIR_VISUAL_IDENTIFIER_EXPANSION=''
+
+  # prompt character: ❯ green on success, red on error
+  typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND="$P10K_GREEN"
+  typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND="$P10K_RED"
+
+  # optional segments (if enabled later, they use the same palette)
+  typeset -g POWERLEVEL9K_STATUS_OK_FOREGROUND="$P10K_GREEN"
+  typeset -g POWERLEVEL9K_STATUS_OK_BACKGROUND="$P10K_BASE"
+  typeset -g POWERLEVEL9K_STATUS_OK_PIPE_FOREGROUND="$P10K_GREEN"
+  typeset -g POWERLEVEL9K_STATUS_OK_PIPE_BACKGROUND="$P10K_BASE"
+  typeset -g POWERLEVEL9K_STATUS_ERROR_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_STATUS_ERROR_BACKGROUND="$P10K_RED"
+  typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL_BACKGROUND="$P10K_RED"
+  typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_BACKGROUND="$P10K_RED"
+  typeset -g POWERLEVEL9K_BACKGROUND_JOBS_FOREGROUND="$P10K_SKY"
+  typeset -g POWERLEVEL9K_BACKGROUND_JOBS_BACKGROUND="$P10K_BASE"
+  typeset -g POWERLEVEL9K_DIRENV_FOREGROUND="$P10K_YELLOW"
+  typeset -g POWERLEVEL9K_DIRENV_BACKGROUND="$P10K_BASE"
+  typeset -g POWERLEVEL9K_DISK_USAGE_NORMAL_FOREGROUND="$P10K_YELLOW"
+  typeset -g POWERLEVEL9K_DISK_USAGE_NORMAL_BACKGROUND="$P10K_BASE"
+  typeset -g POWERLEVEL9K_DISK_USAGE_WARNING_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_DISK_USAGE_WARNING_BACKGROUND="$P10K_YELLOW"
+  typeset -g POWERLEVEL9K_DISK_USAGE_CRITICAL_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_DISK_USAGE_CRITICAL_BACKGROUND="$P10K_RED"
+  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_LOCAL_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_LOCAL_BACKGROUND="$P10K_MAUVE"
+  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_GLOBAL_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_PER_DIRECTORY_HISTORY_GLOBAL_BACKGROUND="$P10K_YELLOW"
+  typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_VIRTUALENV_BACKGROUND="$P10K_TEAL"
+  typeset -g POWERLEVEL9K_PYENV_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_PYENV_BACKGROUND="$P10K_TEAL"
+  typeset -g POWERLEVEL9K_GOENV_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_GOENV_BACKGROUND="$P10K_BLUE"
+  typeset -g POWERLEVEL9K_NODENV_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_NODENV_BACKGROUND="$P10K_GREEN"
+  typeset -g POWERLEVEL9K_NVM_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_NVM_BACKGROUND="$P10K_GREEN"
+  typeset -g POWERLEVEL9K_NODEENV_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_NODEENV_BACKGROUND="$P10K_GREEN"
+  typeset -g POWERLEVEL9K_NODE_VERSION_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_NODE_VERSION_BACKGROUND="$P10K_GREEN"
+  typeset -g POWERLEVEL9K_RUST_VERSION_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_RUST_VERSION_BACKGROUND="$P10K_PEACH"
+  typeset -g POWERLEVEL9K_GO_VERSION_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_GO_VERSION_BACKGROUND="$P10K_BLUE"
+  typeset -g POWERLEVEL9K_PHP_VERSION_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_PHP_VERSION_BACKGROUND="$P10K_MAUVE"
+  typeset -g POWERLEVEL9K_JAVA_VERSION_FOREGROUND="$P10K_CRUST"
+  typeset -g POWERLEVEL9K_JAVA_VERSION_BACKGROUND="$P10K_PEACH"
+
+  # =======================[ repository stack detection ]=======================
+  # Detects language + framework for the project containing $PWD:
+  # inside a git repo it inspects the repo root, otherwise the current folder.
+  # Results are cached per project root; `source ~/.zshrc` rescans everything.
+  typeset -g _p10k_repo_lang _p10k_repo_fw _p10k_repo_root
+  typeset -gA _p10k_stack_cache=()
+
+  function _p10k_find_first() {
+    emulate -L zsh
+    local depth=$1 root=$2 pat hit
+    shift 2
+    for pat in "$@"; do
+      hit=$(command find "$root" -maxdepth "$depth" \
+        \( -name '.*' -o -name node_modules -o -name venv -o -name __pycache__ -o -name build -o -name target -o -name dist \) -prune -o \
+        -type f -name "$pat" -print -quit 2>/dev/null)
+      [[ -n $hit ]] && { print -r -- "$hit"; return 0; }
+    done
+    return 1
+  }
+
+  function _p10k_detect_repo_stack() {
+    emulate -L zsh -o extended_glob
+    _p10k_repo_lang=
+    _p10k_repo_fw=
+    _p10k_repo_root=
+
+    local root=$PWD gitroot=
+    while [[ $root != / ]]; do
+      if [[ -e $root/.git ]]; then gitroot=$root; break; fi
+      root=${root:h}
+    done
+    if [[ -n $gitroot ]]; then
+      root=$gitroot
+      _p10k_repo_root=$root
+    else
+      root=$PWD
+      _p10k_repo_root=
+    fi
+
+    if (( ${+_p10k_stack_cache[$root]} )); then
+      local cached=${_p10k_stack_cache[$root]}
+      _p10k_repo_lang=${cached%%|*}
+      _p10k_repo_fw=${cached#*|}
+      return 0
+    fi
+
+    local lang= fw= txt= f
+    local -a py=("$root"/*.py(N)) c=("$root"/*.c(N) "$root"/*.h(N))
+    local -a cpp=("$root"/*.cpp(N) "$root"/*.cc(N) "$root"/*.cxx(N) "$root"/*.hpp(N) "$root"/*.hh(N) "$root"/*.hxx(N))
+    local -a cs=("$root"/*.cs(N)) js=("$root"/*.js(N) "$root"/*.jsx(N) "$root"/*.mjs(N) "$root"/*.cjs(N))
+    local -a ts=("$root"/*.ts(N) "$root"/*.tsx(N)) kt=("$root"/*.kt(N) "$root"/*.kts(N))
+    local -a swift=("$root"/*.swift(N)) projs=("$root"/*.csproj(N) "$root"/*.fsproj(N) "$root"/*.vbproj(N))
+    local -a sln=("$root"/*.sln(N)) gemspec=("$root"/*.gemspec(N))
+    local -a xcode=("$root"/*.xcodeproj(N) "$root"/*.xcworkspace(N))
+    local -a qproj=("$root"/*.pro(N)) ino=("$root"/*.ino(N)) uproject=("$root"/*.uproject(N))
+    local -a razor=("$root"/*.razor(N))
+    local has_am=0
+    [[ -f $root/AndroidManifest.xml || -f $root/app/src/main/AndroidManifest.xml ]] && has_am=1
+
+    if [[ -f $root/package.json || -f $root/tsconfig.json || ${#js} -gt 0 || ${#ts} -gt 0 ]]; then
+      [[ -r $root/package.json ]] && txt=$(<$root/package.json)
+      if [[ -f $root/tsconfig.json || $txt == *'"typescript"'* || ${#ts} -gt 0 ]]; then lang='TypeScript'; else lang='JavaScript'; fi
+      if [[ $txt == *'"react-native"'* ]]; then fw='React Native'
+      elif [[ $txt == *'"next"'* || -e $root/next.config.js || -e $root/next.config.mjs || -e $root/next.config.ts ]]; then fw='Next.js'
+      elif [[ $txt == *'"nuxt"'* || -e $root/nuxt.config.ts || -e $root/nuxt.config.js ]]; then fw='Nuxt'
+      elif [[ $txt == *'"@angular/core"'* || -e $root/angular.json ]]; then fw='Angular'
+      elif [[ $txt == *'"@sveltejs/kit"'* ]]; then fw='SvelteKit'
+      elif [[ $txt == *'"svelte"'* ]]; then fw='Svelte'
+      elif [[ $txt == *'"astro"'* || -e $root/astro.config.mjs || -e $root/astro.config.ts ]]; then fw='Astro'
+      elif [[ $txt == *'"@nestjs/core"'* ]]; then fw='NestJS'
+      elif [[ $txt == *'"react"'* || $txt == *'"react-dom"'* ]]; then fw='React'
+      elif [[ $txt == *'"vue"'* ]]; then fw='Vue'
+      elif [[ $txt == *'"electron"'* ]]; then fw='Electron'
+      elif [[ $txt == *'"express"'* ]]; then fw='Express'
+      fi
+    elif [[ -f $root/pyproject.toml || -f $root/requirements.txt || -f $root/setup.py || -f $root/setup.cfg || -f $root/Pipfile || -f $root/manage.py || -f $root/poetry.lock || -f $root/uv.lock || ${#py} -gt 0 ]]; then
+      lang='Python'
+      for f in pyproject.toml requirements.txt requirements-dev.txt Pipfile setup.py setup.cfg; do
+        [[ -r $root/$f ]] && txt+=$(<$root/$f)$'\n'
+      done
+      if [[ -f $root/manage.py || $txt == *[Dd]jango* ]]; then fw='Django'
+      elif [[ $txt == *[Ff]ast[Aa][Pp][Ii]* ]]; then fw='FastAPI'
+      elif [[ $txt == *[Ff]lask* ]]; then fw='Flask'
+      elif [[ $txt == *[Ss]treamlit* ]]; then fw='Streamlit'
+      elif [[ $txt == *[Pp]y[Tt]orch* ]]; then fw='PyTorch'
+      elif [[ $txt == *[Tt]ensor[Ff]low* ]]; then fw='TensorFlow'
+      fi
+    elif [[ -f $root/pubspec.yaml ]]; then
+      lang='Dart'
+      txt=$(<$root/pubspec.yaml)
+      [[ $txt == *flutter* ]] && fw='Flutter'
+    elif [[ -f $root/CMakeLists.txt || -f $root/meson.build || ${#cpp} -gt 0 || ${#c} -gt 0 ]]; then
+      if [[ ${#cpp} -gt 0 || -f $root/CMakeLists.txt || -f $root/meson.build ]]; then lang='C++'; else lang='C'; fi
+      for f in CMakeLists.txt meson.build Makefile CMakePresets.json; do
+        [[ -r $root/$f ]] && txt+=$(<$root/$f)$'\n'
+      done
+      if [[ ${#ino} -gt 0 ]]; then fw='Arduino'
+      elif [[ ${#uproject} -gt 0 ]]; then fw='Unreal Engine'
+      elif [[ $txt == *Qt* || ${#qproj} -gt 0 ]]; then fw='Qt'
+      elif [[ $txt == *SDL* ]]; then fw='SDL'
+      elif [[ $txt == *SFML* ]]; then fw='SFML'
+      fi
+    elif [[ -f $root/global.json || ${#projs} -gt 0 || ${#sln} -gt 0 || ${#cs} -gt 0 ]]; then
+      lang='C#'
+      fw='.NET'
+      for f in $projs; do [[ -r $f ]] && txt+=$(<$f)$'\n'; done
+      if [[ -f $root/ProjectSettings/ProjectVersion.txt && -d $root/Assets ]]; then fw='Unity'
+      elif [[ $txt == *'Microsoft.NET.Sdk.Web'* ]]; then fw='ASP.NET Core'
+      elif [[ $txt == *UseMaui* ]]; then fw='.NET MAUI'
+      elif [[ $txt == *UseWPF* ]]; then fw='WPF'
+      elif [[ $txt == *UseWindowsForms* ]]; then fw='WinForms'
+      elif [[ $txt == *Blazor* || ${#razor} -gt 0 ]]; then fw='Blazor'
+      fi
+    elif [[ -f $root/go.mod ]]; then
+      lang='Go'
+      txt=$(<$root/go.mod)
+      if [[ $txt == *gin-gonic/gin* ]]; then fw='Gin'
+      elif [[ $txt == *gofiber/fiber* ]]; then fw='Fiber'
+      elif [[ $txt == *labstack/echo* ]]; then fw='Echo'
+      elif [[ $txt == *go-chi/chi* ]]; then fw='Chi'
+      elif [[ $txt == *gorilla/mux* ]]; then fw='Gorilla'
+      elif [[ $txt == *beego* ]]; then fw='Beego'
+      fi
+    elif [[ -f $root/Cargo.toml ]]; then
+      lang='Rust'
+      txt=$(<$root/Cargo.toml)
+      if [[ $txt == *[Tt]auri* ]]; then fw='Tauri'
+      elif [[ $txt == *axum* ]]; then fw='Axum'
+      elif [[ $txt == *actix-web* ]]; then fw='Actix Web'
+      elif [[ $txt == *[Rr]ocket* ]]; then fw='Rocket'
+      elif [[ $txt == *warp* ]]; then fw='Warp'
+      elif [[ $txt == *bevy* ]]; then fw='Bevy'
+      elif [[ $txt == *leptos* ]]; then fw='Leptos'
+      elif [[ $txt == *yew* ]]; then fw='Yew'
+      fi
+    elif [[ -f $root/pom.xml || -f $root/build.gradle || -f $root/build.gradle.kts || -f $root/settings.gradle || -f $root/settings.gradle.kts || $has_am -eq 1 ]]; then
+      for f in pom.xml build.gradle build.gradle.kts settings.gradle settings.gradle.kts; do
+        [[ -r $root/$f ]] && txt+=$(<$root/$f)$'\n'
+      done
+      if [[ -f $root/build.gradle.kts || ${#kt} -gt 0 || $txt == *[Kk]otlin* ]]; then lang='Kotlin'; else lang='Java'; fi
+      if [[ $has_am -eq 1 || $txt == *com.android.application* ]]; then
+        if [[ $txt == *androidx.compose* ]]; then fw='Jetpack Compose'; else fw='Android'; fi
+      elif [[ $txt == *spring-boot* ]]; then fw='Spring Boot'
+      elif [[ $txt == *quarkus* ]]; then fw='Quarkus'
+      elif [[ $txt == *micronaut* ]]; then fw='Micronaut'
+      fi
+    elif [[ -f $root/Gemfile || -f $root/config.ru || ${#gemspec} -gt 0 ]]; then
+      lang='Ruby'
+      [[ -r $root/Gemfile ]] && txt=$(<$root/Gemfile)
+      if [[ -f $root/bin/rails || -d $root/app/views || $txt == *[Rr]ails* ]]; then fw='Rails'
+      elif [[ $txt == *[Ss]inatra* ]]; then fw='Sinatra'
+      fi
+    elif [[ -f $root/composer.json || -f $root/artisan ]]; then
+      lang='PHP'
+      [[ -r $root/composer.json ]] && txt=$(<$root/composer.json)
+      if [[ -f $root/artisan || $txt == *laravel* ]]; then fw='Laravel'
+      elif [[ $txt == *symfony* ]]; then fw='Symfony'
+      fi
+    elif [[ -f $root/Package.swift || ${#xcode} -gt 0 || ${#swift} -gt 0 ]]; then
+      lang='Swift'
+      [[ -r $root/Package.swift ]] && txt=$(<$root/Package.swift)
+      [[ $txt == *vapor* ]] && fw='Vapor'
+    elif [[ -f $root/mix.exs ]]; then
+      lang='Elixir'
+      txt=$(<$root/mix.exs)
+      [[ $txt == *phoenix* ]] && fw='Phoenix'
+    fi
+
+    # Fallback for files nested below the project root (e.g. src/, app/).
+    if [[ -z $lang ]]; then
+      local hit pkgtxt= scan_depth=2
+      [[ -n $gitroot ]] && scan_depth=4
+      if hit=$(_p10k_find_first "$scan_depth" "$root" 'CMakeLists.txt' 'meson.build'); then
+        lang='C++'
+        txt=$(<$hit)
+        if [[ $txt == *Qt* ]]; then fw='Qt'
+        elif [[ $txt == *SDL* ]]; then fw='SDL'
+        elif [[ $txt == *SFML* ]]; then fw='SFML'
+        fi
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.cpp' '*.cc' '*.cxx' '*.hpp' '*.hh' '*.hxx'); then
+        lang='C++'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.c'); then
+        lang='C'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" 'manage.py'); then
+        lang='Python'; fw='Django'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.py'); then
+        lang='Python'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" 'package.json'); then
+        pkgtxt=$(<$hit)
+        if [[ $pkgtxt == *'"typescript"'* ]]; then lang='TypeScript'; else lang='JavaScript'; fi
+        if [[ $pkgtxt == *'"react-native"'* ]]; then fw='React Native'
+        elif [[ $pkgtxt == *'"next"'* ]]; then fw='Next.js'
+        elif [[ $pkgtxt == *'"nuxt"'* ]]; then fw='Nuxt'
+        elif [[ $pkgtxt == *'"@angular/core"'* ]]; then fw='Angular'
+        elif [[ $pkgtxt == *'"@sveltejs/kit"'* ]]; then fw='SvelteKit'
+        elif [[ $pkgtxt == *'"svelte"'* ]]; then fw='Svelte'
+        elif [[ $pkgtxt == *'"astro"'* ]]; then fw='Astro'
+        elif [[ $pkgtxt == *'"@nestjs/core"'* ]]; then fw='NestJS'
+        elif [[ $pkgtxt == *'"react"'* || $pkgtxt == *'"react-dom"'* ]]; then fw='React'
+        elif [[ $pkgtxt == *'"vue"'* ]]; then fw='Vue'
+        elif [[ $pkgtxt == *'"electron"'* ]]; then fw='Electron'
+        elif [[ $pkgtxt == *'"express"'* ]]; then fw='Express'
+        fi
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.ts' '*.tsx'); then
+        lang='TypeScript'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.js' '*.jsx' '*.mjs' '*.cjs'); then
+        lang='JavaScript'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.cs' '*.csproj' '*.sln'); then
+        lang='C#'; fw='.NET'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.go'); then
+        lang='Go'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" 'Cargo.toml'); then
+        lang='Rust'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.rs'); then
+        lang='Rust'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.java'); then
+        lang='Java'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.kt' '*.kts'); then
+        lang='Kotlin'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.php'); then
+        lang='PHP'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.rb'); then
+        lang='Ruby'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.swift'); then
+        lang='Swift'
+      elif hit=$(_p10k_find_first "$scan_depth" "$root" '*.dart'); then
+        lang='Dart'
+      fi
+    fi
+
+    _p10k_repo_lang=$lang
+    _p10k_repo_fw=$fw
+    _p10k_stack_cache[$root]="$lang|$fw"
+  }
+
+  function prompt_repo_stack() {
+    _p10k_detect_repo_stack
+    [[ -n $_p10k_repo_lang ]] || return 0
+    local icon='' label=$_p10k_repo_lang
+    case $_p10k_repo_lang in
+      Python)              icon='' ;;
+      JavaScript|TypeScript) icon='' ;;
+      Rust)                icon='' ;;
+      Go)                  icon='' ;;
+      'C++'|C)             icon='' ;;
+      'C#')                icon='󰌛' ;;
+      Java)                icon='' ;;
+      Kotlin)              icon='' ;;
+      PHP)                 icon='' ;;
+      Ruby)                icon='' ;;
+      Swift)               icon='' ;;
+      Dart)                icon='' ;;
+      Elixir)              icon='' ;;
+      Haskell)             icon='' ;;
+    esac
+    local content="${icon:+$icon }${label}"
+    [[ -n $_p10k_repo_fw ]] && content+=" (${_p10k_repo_fw})"
+    p10k segment -f "$P10K_CRUST" -b "$P10K_GREEN" -t "$content"
+  }
 
   # Transient prompt works similarly to the builtin transient_rprompt option. It trims down prompt
   # when accepting a command line. Supported values:
