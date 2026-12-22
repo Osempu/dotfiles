@@ -1,0 +1,23 @@
+! Catppuccin Mocha palette
+! 16 ANSI colors for Zutty; launch it with -bg '#1e1e2e' -fg '#cdd6f4' -cr '#f5e0dc'
+! (see ~/.local/share/applications/zutty.desktop).
+zutty.background:  #1e1e2e
+zutty.foreground:  #cdd6f4
+zutty.cursorColor: #f5e0dc
+
+zutty.color0:  #45475a
+zutty.color1:  #f38ba8
+zutty.color2:  #a6e3a1
+zutty.color3:  #f9e2af
+zutty.color4:  #89b4fa
+zutty.color5:  #f5c2e7
+zutty.color6:  #94e2d5
+zutty.color7:  #bac2de
+zutty.color8:  #585b70
+zutty.color9:  #f38ba8
+zutty.color10: #a6e3a1
+zutty.color11: #f9e2af
+zutty.color12: #89b4fa
+zutty.color13: #f5c2e7
+zutty.color14: #94e2d5
+zutty.color15: #a6adc8

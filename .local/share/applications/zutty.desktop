@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Zutty (Catppuccin Mocha)
+Comment=Zero-cost Unicode Teletype with the Catppuccin Mocha palette
+Exec=/usr/bin/zutty -bg "#1e1e2e" -fg "#cdd6f4" -cr "#f5e0dc"
+Terminal=false
+Icon=zutty
+Categories=System;TerminalEmulator;
+Keywords=shell;prompt;command;commandline;cmd;
+X-AppStream-Ignore=true

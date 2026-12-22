@@ -2,6 +2,8 @@
 
 Current theme: **Catppuccin Mocha** (Starship-style prompt layout).
 
+All theme files below live in `~/dotfiles` and are symlinked into `~` (`.p10k.zsh`, `.tmux.conf`, `.Xresources`, `.config/fsh/catppuccin-mocha.ini`, `.config/eza/theme.yml`, `.local/share/applications/zutty.desktop`). Edit the files in `~/dotfiles`, then reload the relevant tool.
+
 ## 1. Prompt colours (Powerlevel10k)
 
 File: `~/dotfiles/.p10k.zsh` (symlinked as `~/.p10k.zsh`), section:
