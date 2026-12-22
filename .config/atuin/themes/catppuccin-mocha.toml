@@ -1,0 +1,15 @@
+# Catppuccin Mocha theme for Atuin — matches the tmux / eza / fsh theme.
+# Palette: https://catppuccin.com/palette
+[theme]
+name = "catppuccin-mocha"
+
+[colors]
+Base = "#cdd6f4"        # text
+Muted = "#7f849c"       # overlay1 — secondary text
+Annotation = "#9399b2"  # overlay2 — timestamps, durations
+Guidance = "#89b4fa"    # blue — help / hints
+Important = "#f5c2e7"   # pink — highlighted information
+Title = "#cba6f7"       # mauve — section titles
+AlertInfo = "#a6e3a1"   # green
+AlertWarn = "#f9e2af"   # yellow
+AlertError = "#f38ba8"  # red

@@ -122,7 +122,9 @@ alias ls="eza --icons --long"
 
 . "$HOME/.atuin/bin/env"
 
-eval "$(atuin init zsh)"
+# Atuin history search (Ctrl-R / Up arrow). The `?` AI binding is off: no AI
+# account is configured, and `?` at line start should stay a normal shell char.
+eval "$(atuin init zsh --disable-ai)"
 
 # opencode
 export PATH=/home/osempu/.opencode/bin:$PATH

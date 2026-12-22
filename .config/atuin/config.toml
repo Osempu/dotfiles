@@ -1,0 +1,91 @@
+# Atuin configuration — tuned for local, keyboard-friendly history search.
+# Full reference with defaults: `atuin default-config`
+# Docs: https://docs.atuin.sh/
+
+# --- Search behaviour --------------------------------------------------------
+# Ctrl-R: fuzzy search across all of your history.
+search_mode = "fuzzy"
+filter_mode = "global"
+
+# Up arrow: classic shell feel — commands starting with what you typed,
+# from this machine. Still the full Atuin UI, so you can switch modes inside.
+search_mode_shell_up_key_binding = "prefix"
+filter_mode_shell_up_key_binding = "host"
+
+# Enable the "workspace" filter mode (current git repo tree) as an extra mode
+# you can cycle to with Ctrl-R inside the search UI.
+workspaces = true
+
+# Rank exact-prefix matches and recently used commands higher in results.
+smart_sort = true
+
+# --- Layout ------------------------------------------------------------------
+# Full-screen search UI (alternate screen, restored on exit). Inside tmux this
+# fills the popup window. For a bottom panel outside tmux instead, use
+# style = "compact" with inline_height = 14.
+style = "full"
+inline_height = 0
+inline_height_shell_up_key_binding = 0
+
+# Show the full selected command when it is wider than the screen.
+show_preview = true
+max_preview_height = 4
+
+# Help row (key hints + history count) and the Search/Inspector tabs.
+show_help = true
+show_tabs = true
+
+# --- Accepting / editing -----------------------------------------------------
+# Enter runs the selected command; Tab copies it to the prompt for editing.
+enter_accept = true
+
+# After `cmd && ` or `cmd | `, complete the chain instead of replacing the line.
+command_chaining = true
+
+# Match the search UI's keymap to the shell's (emacs here; picks vim if you switch).
+keymap_mode = "auto"
+
+# --- Privacy / history filtering ---------------------------------------------
+# Built-in secret detection (AWS keys, GitHub tokens, Stripe, Slack, ...).
+secrets_filter = true
+
+# Extra patterns that are never written to history (regex, unanchored).
+history_filter = [
+  # export TOKEN=..., set API_KEY=..., declare -x SECRET=...
+  "(?i)^\\s*(export|set|declare -x)\\s+[A-Za-z0-9_]*(token|secret|password|passwd|api[_-]?key|private[_-]?key)",
+  # --password=..., --token ...
+  "(?i)\\s--(password|passwd|token|secret|api[_-]?key)[= ]",
+  # curl -u user:pass / curl --user ... / wget --password ...
+  "(?i)^(curl|wget)\\s.*\\s(-u|--user|--password)\\s",
+]
+
+# --- Stats (atuin stats) -----------------------------------------------------
+[stats]
+common_subcommands = [
+  "apt", "cargo", "composer", "dnf", "docker", "dotnet", "git", "go", "ip",
+  "jj", "kubectl", "nix", "nmcli", "npm", "pecl", "pnpm", "podman", "port",
+  "systemctl", "tmux", "yarn",
+]
+common_prefix = ["sudo"]
+ignored_commands = ["cd", "ls", "ll", "pwd", "clear", "exit"]
+
+# --- Sync --------------------------------------------------------------------
+# Local-only for now; history sync is opt-in via `atuin login`.
+[sync]
+records = true
+
+# --- tmux --------------------------------------------------------------------
+# Ctrl-R / Up arrow open a centered popup when running inside tmux (>= 3.2).
+[tmux]
+enabled = true
+width = "80%"
+height = "60%"
+
+# --- UI columns --------------------------------------------------------------
+# duration | relative time | directory | command (command fills the rest)
+[ui]
+columns = ["duration", "time", { type = "directory", width = 22 }, "command"]
+
+# --- Theme -------------------------------------------------------------------
+[theme]
+name = "catppuccin-mocha"
