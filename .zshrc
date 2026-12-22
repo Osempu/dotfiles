@@ -130,6 +130,10 @@ export PATH=/home/osempu/.opencode/bin:$PATH
 # Hermes Agent command
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
 
+# .NET SDK (user-local install at ~/.dotnet)
+export DOTNET_ROOT="$HOME/.dotnet"
+case ":$PATH:" in *":$HOME/.dotnet:"*) ;; *) export PATH="$HOME/.dotnet:$PATH" ;; esac
+
 export NVM_DIR="$HOME/.nvm"
 # Lazy-load nvm on first use, but put the newest installed Node on PATH right away
 # so node/npm still work in fresh shells.
