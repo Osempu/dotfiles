@@ -2,9 +2,9 @@ colourful: true
 
 filekinds:
   normal: {foreground: "#BAC2DE"}
-  # Muted folder yellow (dull, not bright) for directories; the folder icon
-  # inherits this colour.
-  directory: {foreground: "#D1B77C"}
+  # Bold sand yellow for directories (keeps the dull folder feel, bold weight
+  # keeps it from blending into file colors); the folder icon inherits the colour.
+  directory: {foreground: "#E5C07B", is_bold: true}
   symlink: {foreground: "#89DCEB"}
   pipe: {foreground: "#7F849C"}
   block_device: {foreground: "#EBA0AC"}
