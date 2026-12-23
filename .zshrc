@@ -41,8 +41,10 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Uncomment the following line if pasting URLs and other text is messed up.
 # DISABLE_MAGIC_FUNCTIONS="true"
 
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
+# Keep oh-my-zsh from exporting LS_COLORS: eza colours come from
+# ~/.config/eza/theme.yml, and LS_COLORS overrides the theme (blue folders).
+DISABLE_LS_COLORS="true"
+unset LS_COLORS LSCOLORS
 
 # Uncomment the following line to disable auto-setting terminal title.
 # DISABLE_AUTO_TITLE="true"
