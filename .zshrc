@@ -72,6 +72,9 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Would you like to use another custom folder than $ZSH/custom?
 # ZSH_CUSTOM=/path/to/new-custom-folder
 
+# eza shell completions (tracked in dotfiles, must be on fpath before compinit)
+fpath+=("$HOME/.config/zsh/completions")
+
 # Which plugins would you like to load?
 # Standard plugins can be found in $ZSH/plugins/
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
@@ -115,7 +118,14 @@ export LANG=en_US.UTF-8
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 alias cat="batcat"
-alias ls="eza --icons --long"
+# eza — ls replacement (Catppuccin theme + language icons: ~/.config/eza/theme.yml)
+alias ls='eza --icons --group-directories-first --long'
+alias ll='eza --icons --group-directories-first --long --header --git --smart-group'
+alias la='eza --icons --group-directories-first --long --header --git --smart-group --all'
+alias l='eza --icons --group-directories-first --long --header --git --smart-group --all'
+alias lt='eza --icons --group-directories-first --tree --level=2'
+alias lta='eza --icons --group-directories-first --tree --level=2 --all'
+alias ld='eza --icons --group-directories-first --long --only-dirs'
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

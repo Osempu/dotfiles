@@ -2,7 +2,8 @@ colourful: true
 
 filekinds:
   normal: {foreground: "#BAC2DE"}
-  directory: {foreground: "#89B4FA"}
+  # Catppuccin Mocha yellow for folders (the folder icon inherits this colour)
+  directory: {foreground: "#F9E2AF"}
   symlink: {foreground: "#89DCEB"}
   pipe: {foreground: "#7F849C"}
   block_device: {foreground: "#EBA0AC"}
@@ -87,6 +88,121 @@ file_type:
   compiled: {foreground: "#74C7EC"}
   build: {foreground: "#585B70"}
   source: {foreground: "#89B4FA"}
+
+# Per-file overrides: brand colour for both icon and filename text. The icon
+# glyph is eza's built-in logo unless a glyph is given here.
+filenames:
+  # Git metadata — Git orange
+  .gitignore: {filename: {foreground: "#F05032"}, icon: {style: {foreground: "#F05032"}}}
+  .gitattributes: {filename: {foreground: "#F05032"}, icon: {style: {foreground: "#F05032"}}}
+  .gitmodules: {filename: {foreground: "#F05032"}, icon: {style: {foreground: "#F05032"}}}
+  .gitconfig: {filename: {foreground: "#F05032"}, icon: {style: {foreground: "#F05032"}}}
+  .gitkeep: {filename: {foreground: "#F05032"}, icon: {glyph: "󰊢", style: {foreground: "#F05032"}}}
+  .git-blame-ignore-revs: {filename: {foreground: "#F05032"}, icon: {style: {foreground: "#F05032"}}}
+  # Shell config files — Bash green
+  .zshrc: {filename: {foreground: "#4EAA25"}, icon: {style: {foreground: "#4EAA25"}}}
+  .zprofile: {filename: {foreground: "#4EAA25"}, icon: {style: {foreground: "#4EAA25"}}}
+  .bashrc: {filename: {foreground: "#4EAA25"}, icon: {style: {foreground: "#4EAA25"}}}
+  .profile: {filename: {foreground: "#4EAA25"}, icon: {style: {foreground: "#4EAA25"}}}
+  # Project manifests in their own brand colours
+  package.json: {filename: {foreground: "#CB3837"}, icon: {style: {foreground: "#CB3837"}}}
+  package-lock.json: {filename: {foreground: "#CB3837"}, icon: {style: {foreground: "#CB3837"}}}
+  yarn.lock: {filename: {foreground: "#2C8EBB"}, icon: {style: {foreground: "#2C8EBB"}}}
+  pnpm-lock.yaml: {filename: {foreground: "#F9AD00"}, icon: {style: {foreground: "#F9AD00"}}}
+  Cargo.toml: {filename: {foreground: "#F74C00"}, icon: {style: {foreground: "#F74C00"}}}
+  Cargo.lock: {filename: {foreground: "#F74C00"}, icon: {style: {foreground: "#F74C00"}}}
+  pyproject.toml: {filename: {foreground: "#4B8BBE"}, icon: {style: {foreground: "#4B8BBE"}}}
+  requirements.txt: {filename: {foreground: "#4B8BBE"}, icon: {style: {foreground: "#4B8BBE"}}}
+  go.mod: {filename: {foreground: "#00ADD8"}, icon: {style: {foreground: "#00ADD8"}}}
+  go.sum: {filename: {foreground: "#00ADD8"}, icon: {style: {foreground: "#00ADD8"}}}
+  Dockerfile: {filename: {foreground: "#2496ED"}, icon: {style: {foreground: "#2496ED"}}}
+  dockerfile: {filename: {foreground: "#2496ED"}, icon: {glyph: "", style: {foreground: "#2496ED"}}}
+  .dockerignore: {filename: {foreground: "#2496ED"}, icon: {glyph: "", style: {foreground: "#2496ED"}}}
+  CMakeLists.txt: {filename: {foreground: "#5C9EDB"}, icon: {style: {foreground: "#5C9EDB"}}}
+  .env: {filename: {foreground: "#ECD53F"}, icon: {glyph: "", style: {foreground: "#ECD53F"}}}
+
+# Per-extension overrides: programming languages, config and data formats.
+# Brand colour is applied to both the filename text and the icon.
+extensions:
+  # Python
+  py: {filename: {foreground: "#4B8BBE"}, icon: {style: {foreground: "#4B8BBE"}}}
+  pyi: {filename: {foreground: "#4B8BBE"}, icon: {style: {foreground: "#4B8BBE"}}}
+  pyw: {filename: {foreground: "#4B8BBE"}, icon: {style: {foreground: "#4B8BBE"}}}
+  pyx: {filename: {foreground: "#4B8BBE"}, icon: {style: {foreground: "#4B8BBE"}}}
+  # C / C++
+  c: {filename: {foreground: "#A8B9CC"}, icon: {style: {foreground: "#A8B9CC"}}}
+  h: {filename: {foreground: "#A8B9CC"}, icon: {style: {foreground: "#A8B9CC"}}}
+  cpp: {filename: {foreground: "#659AD2"}, icon: {style: {foreground: "#659AD2"}}}
+  cc: {filename: {foreground: "#659AD2"}, icon: {style: {foreground: "#659AD2"}}}
+  cxx: {filename: {foreground: "#659AD2"}, icon: {style: {foreground: "#659AD2"}}}
+  hpp: {filename: {foreground: "#659AD2"}, icon: {style: {foreground: "#659AD2"}}}
+  hh: {filename: {foreground: "#659AD2"}, icon: {style: {foreground: "#659AD2"}}}
+  hxx: {filename: {foreground: "#659AD2"}, icon: {style: {foreground: "#659AD2"}}}
+  # C#
+  cs: {filename: {foreground: "#A179DC"}, icon: {style: {foreground: "#A179DC"}}}
+  # Rust — Rust orange
+  rs: {filename: {foreground: "#F74C00"}, icon: {style: {foreground: "#F74C00"}}}
+  # Go
+  go: {filename: {foreground: "#00ADD8"}, icon: {style: {foreground: "#00ADD8"}}}
+  # Java / Kotlin / Scala
+  java: {filename: {foreground: "#F89820"}, icon: {style: {foreground: "#F89820"}}}
+  kt: {filename: {foreground: "#7F52FF"}, icon: {style: {foreground: "#7F52FF"}}}
+  kts: {filename: {foreground: "#7F52FF"}, icon: {style: {foreground: "#7F52FF"}}}
+  scala: {filename: {foreground: "#DC322F"}, icon: {style: {foreground: "#DC322F"}}}
+  # JavaScript / TypeScript / React — JS yellow, TS blue, React cyan
+  js: {filename: {foreground: "#F7DF1E"}, icon: {style: {foreground: "#F7DF1E"}}}
+  mjs: {filename: {foreground: "#F7DF1E"}, icon: {style: {foreground: "#F7DF1E"}}}
+  cjs: {filename: {foreground: "#F7DF1E"}, icon: {style: {foreground: "#F7DF1E"}}}
+  ts: {filename: {foreground: "#3178C6"}, icon: {style: {foreground: "#3178C6"}}}
+  mts: {filename: {foreground: "#3178C6"}, icon: {style: {foreground: "#3178C6"}}}
+  cts: {filename: {foreground: "#3178C6"}, icon: {style: {foreground: "#3178C6"}}}
+  jsx: {filename: {foreground: "#61DAFB"}, icon: {style: {foreground: "#61DAFB"}}}
+  tsx: {filename: {foreground: "#61DAFB"}, icon: {style: {foreground: "#61DAFB"}}}
+  # Vue / Svelte
+  vue: {filename: {foreground: "#42B883"}, icon: {style: {foreground: "#42B883"}}}
+  svelte: {filename: {foreground: "#FF3E00"}, icon: {style: {foreground: "#FF3E00"}}}
+  # Web
+  html: {filename: {foreground: "#E34F26"}, icon: {style: {foreground: "#E34F26"}}}
+  htm: {filename: {foreground: "#E34F26"}, icon: {style: {foreground: "#E34F26"}}}
+  css: {filename: {foreground: "#1572B6"}, icon: {style: {foreground: "#1572B6"}}}
+  scss: {filename: {foreground: "#CC6699"}, icon: {style: {foreground: "#CC6699"}}}
+  sass: {filename: {foreground: "#CC6699"}, icon: {style: {foreground: "#CC6699"}}}
+  # Ruby / PHP / Lua / Perl
+  rb: {filename: {foreground: "#CC342D"}, icon: {style: {foreground: "#CC342D"}}}
+  php: {filename: {foreground: "#777BB4"}, icon: {style: {foreground: "#777BB4"}}}
+  lua: {filename: {foreground: "#51A0CF"}, icon: {style: {foreground: "#51A0CF"}}}
+  pl: {filename: {foreground: "#6B79C9"}, icon: {style: {foreground: "#6B79C9"}}}
+  pm: {filename: {foreground: "#6B79C9"}, icon: {style: {foreground: "#6B79C9"}}}
+  # Mobile / systems
+  swift: {filename: {foreground: "#F05138"}, icon: {style: {foreground: "#F05138"}}}
+  dart: {filename: {foreground: "#0175C2"}, icon: {style: {foreground: "#0175C2"}}}
+  zig: {filename: {foreground: "#F7A41D"}, icon: {glyph: "", style: {foreground: "#F7A41D"}}}
+  nix: {filename: {foreground: "#7E7EFF"}, icon: {style: {foreground: "#7E7EFF"}}}
+  # Functional
+  ex: {filename: {foreground: "#A07CC5"}, icon: {style: {foreground: "#A07CC5"}}}
+  exs: {filename: {foreground: "#A07CC5"}, icon: {style: {foreground: "#A07CC5"}}}
+  hs: {filename: {foreground: "#8A78C8"}, icon: {style: {foreground: "#8A78C8"}}}
+  r: {filename: {foreground: "#276DC3"}, icon: {style: {foreground: "#276DC3"}}}
+  # Shell scripts — Bash green
+  sh: {filename: {foreground: "#4EAA25"}, icon: {style: {foreground: "#4EAA25"}}}
+  bash: {filename: {foreground: "#4EAA25"}, icon: {style: {foreground: "#4EAA25"}}}
+  zsh: {filename: {foreground: "#4EAA25"}, icon: {glyph: "", style: {foreground: "#4EAA25"}}}
+  fish: {filename: {foreground: "#4EAA25"}, icon: {style: {foreground: "#4EAA25"}}}
+  ksh: {filename: {foreground: "#4EAA25"}, icon: {glyph: "", style: {foreground: "#4EAA25"}}}
+  # Data / config / docs
+  json: {filename: {foreground: "#F9E2AF"}, icon: {style: {foreground: "#F9E2AF"}}}
+  jsonc: {filename: {foreground: "#F9E2AF"}, icon: {style: {foreground: "#F9E2AF"}}}
+  yaml: {filename: {foreground: "#E5484D"}, icon: {style: {foreground: "#E5484D"}}}
+  yml: {filename: {foreground: "#E5484D"}, icon: {style: {foreground: "#E5484D"}}}
+  toml: {filename: {foreground: "#C0612B"}, icon: {style: {foreground: "#C0612B"}}}
+  md: {filename: {foreground: "#42A5F5"}, icon: {style: {foreground: "#42A5F5"}}}
+  markdown: {filename: {foreground: "#42A5F5"}, icon: {style: {foreground: "#42A5F5"}}}
+  mdx: {filename: {foreground: "#42A5F5"}, icon: {glyph: "", style: {foreground: "#42A5F5"}}}
+  sql: {filename: {foreground: "#4F9CD9"}, icon: {style: {foreground: "#4F9CD9"}}}
+  graphql: {filename: {foreground: "#E10098"}, icon: {style: {foreground: "#E10098"}}}
+  gql: {filename: {foreground: "#E10098"}, icon: {glyph: "", style: {foreground: "#E10098"}}}
+  tf: {filename: {foreground: "#9B6FFF"}, icon: {style: {foreground: "#9B6FFF"}}}
+  tfvars: {filename: {foreground: "#9B6FFF"}, icon: {style: {foreground: "#9B6FFF"}}}
 
 punctuation: {foreground: "#7F849C"}
 date: {foreground: "#F9E2AF"}
